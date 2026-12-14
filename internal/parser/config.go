@@ -10,6 +10,9 @@ type Config struct {
 	UnifiedDelay       bool              `yaml:"unified-delay"`
 	Hosts              map[string]string `yaml:"hosts"`
 	Dns                Dns               `yaml:"dns"`
+	Node               []Node            `yaml:"proxies"`
+	ProxyGroup         []Group           `yaml:"proxy-group"`
+	//Rules              []Rule            `yaml:"rules"`
 }
 
 type Dns struct {
