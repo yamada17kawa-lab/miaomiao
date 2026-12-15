@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"naraigo/internal/parser"
 	"os"
-
-	"gopkg.in/yaml.v3"
 )
 
 func main() {
@@ -14,14 +12,18 @@ func main() {
 		panic(err)
 	}
 
-	var cfg parser.Config
-
-	err = yaml.Unmarshal(file, &cfg)
+	cfg, err := parser.DataToConfig(file)
 	if err != nil {
 		panic(err)
 	}
 
-	// 4. 打印测试
-	fmt.Printf("配置结构: %v\n", cfg)
+	//raw := cfg.Raw
+	//for k, v := range raw {
+	//	fmt.Printf("%s --> %v\n", k, v)
+	//}
+
+	proxies := cfg.Proxies
+	node1 := proxies[0]
+	fmt.Println(node1.Raw)
 
 }
